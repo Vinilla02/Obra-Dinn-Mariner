@@ -1,0 +1,11 @@
+{
+    "Name": "[CP] Old Mariner to Obra Dinn",
+    "Author": "Vinilla",
+    "Version": "1.1.0",
+    "Description": "Replaces the Old Mariner with Return of the Obra Dinn characters.",
+    "UniqueID": "Vinilla.ObraDinnMariner",
+    "UpdateKeys": [ "Nexus:23058" ],
+    "ContentPackFor": {
+        "UniqueID": "Pathoschild.ContentPatcher"
+    }
+}

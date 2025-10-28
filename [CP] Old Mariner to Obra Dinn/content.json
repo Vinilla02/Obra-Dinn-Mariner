@@ -1,0 +1,70 @@
+{
+    "Format": "2.0",
+    "ConfigSchema": {
+        "Randomization": {
+            "AllowValues": "true, false",
+            "Default": "true"
+        },
+        "ManualSelection": {
+            "AllowValues": "01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60",
+            "Default": "01"
+        },
+        "SpoilerFreeMode": {
+            "AllowValues": "true, false",
+            "Default": "true"
+        }
+    },
+    "DynamicTokens": [
+        {
+            "Name": "Character",
+            "Value": "{{Random:{{Range:1,60}}|key=Character}}",
+            "When": {
+                "Randomization": "true"
+            }
+        },
+        {
+            "Name": "Character",
+            "Value": "{{ManualSelection}}",
+            "When": {
+                "Randomization": "false"
+            }
+        },
+        {
+            "Name": "Name",
+            "Value": "{{i18n:{{Random:{{Range:1,60}}|key=Character}}}}",
+            "When": {
+                "Randomization": "true"
+            }
+        },
+        {
+            "Name": "Name",
+            "Value": "{{i18n:{{ManualSelection}}}}",
+            "When": {
+                "Randomization": "false"
+            }
+        },
+    ],
+    "Changes": [
+        {
+            "LogName": "Edit Mariner Sprite",
+            "Target": "Characters/Mariner",
+            "Action": "EditImage",
+            "FromFile": "Assets/{{Character}}.png"
+        },
+        {
+            "LogName": "Edit Mariner Dialogue",
+            "Target": "Strings/Locations",
+            "Action": "EditData",
+            "Entries": {
+                "Beach_Mariner_PlayerMarried": "{{i18n:PlayerMarried |name={{Name}}}}",
+                "Beach_Mariner_PlayerHasItem": "{{i18n:PlayerHasItem |name={{Name}}}}",
+                "Beach_Mariner_PlayerNotUpgradedHouse": "{{i18n:PlayerNotUpgradedHouse |name={{Name}}}}",
+                "Beach_Mariner_PlayerBuyItem_Question": "{{i18n:PlayerBuyItem_Question |name={{Name}}}}",
+                "Beach_Mariner_PlayerNoRelationship": "{{i18n:PlayerNoRelationship |name={{Name}}}}",
+            },
+            "When": {
+                "SpoilerFreeMode": "false"
+            }
+        }
+    ]
+}
